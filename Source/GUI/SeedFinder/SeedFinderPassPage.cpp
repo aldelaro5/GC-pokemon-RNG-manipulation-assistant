@@ -13,6 +13,45 @@
 #include "../SPokemonRNG.h"
 #include "SeedFinderWizard.h"
 
+static constexpr char* RadioButtonStyle = R"(
+    QRadioButton::indicator {
+      width: 15px;
+      height: 15px;
+    }
+
+    QRadioButton {
+      font: 12pt;
+      padding: 15px 5px 15px 5px;
+    }
+
+    QRadioButton:hover {
+      background-color: #E0E0E0;
+    }
+  )";
+
+static constexpr char* RadioButtonStyleWithIcons = R"(
+    QRadioButton::indicator {
+      width: 0px;
+      height: 0px;
+    }
+
+    QRadioButton {
+      font: 12pt;
+    }
+
+    QRadioButton:checked {
+      border: 3px solid blue;
+    }
+
+    QRadioButton:!checked {
+      margin: 3px;
+    }
+
+    QRadioButton:hover {
+      background-color: #E0E0E0;
+    }
+  )";
+
 SeedFinderPassPage::SeedFinderPassPage(QWidget* parent, const int nbrFoundSeeds)
     : QWizardPage(parent)
 {
@@ -94,6 +133,7 @@ SeedFinderPassColosseum::SeedFinderPassColosseum(QWidget* parent, const int nbrF
   for (auto button : m_playerNameIndexBtnGroup->buttons())
   {
     button->setMinimumWidth(125);
+    button->setStyleSheet(RadioButtonStyle);
   }
 
   QHBoxLayout* rbtnNameLayout = new QHBoxLayout;
@@ -105,35 +145,38 @@ SeedFinderPassColosseum::SeedFinderPassColosseum(QWidget* parent, const int nbrF
   m_playerTeamIndexBtnGroup = new QButtonGroup(this);
 
   QRadioButton* rbtnBlaziken = new QRadioButton("Blaziken", this);
+  rbtnBlaziken->setIcon(getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader::Blaziken));
   QRadioButton* rbtnEntei = new QRadioButton("Entei", this);
+  rbtnEntei->setIcon(getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader::Entei));
   QRadioButton* rbtnSwampert = new QRadioButton("Swampert", this);
+  rbtnSwampert->setIcon(getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader::Swampert));
   QRadioButton* rbtnRaikou = new QRadioButton("Raikou", this);
+  rbtnRaikou->setIcon(getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader::Raikou));
   QRadioButton* rbtnMeganium = new QRadioButton("Meganium", this);
+  rbtnMeganium->setIcon(getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader::Meganium));
   QRadioButton* rbtnSuicune = new QRadioButton("Suicune", this);
+  rbtnSuicune->setIcon(getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader::Suicune));
   QRadioButton* rbtnMetagross = new QRadioButton("Metagross", this);
+  rbtnMetagross->setIcon(getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader::Metagross));
   QRadioButton* rbtnHeracross = new QRadioButton("Heracross", this);
+  rbtnHeracross->setIcon(getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader::Heracross));
 
-  m_playerTeamIndexBtnGroup->addButton(rbtnBlaziken,
-                                       ColosseumRNGSystem::QuickBattleTeamLeader::Blaziken);
+  m_playerTeamIndexBtnGroup->addButton(rbtnBlaziken, ColosseumRNGSystem::QuickBattleTeamLeader::Blaziken);
   m_playerTeamIndexBtnGroup->addButton(rbtnEntei, ColosseumRNGSystem::QuickBattleTeamLeader::Entei);
-  m_playerTeamIndexBtnGroup->addButton(rbtnSwampert,
-                                       ColosseumRNGSystem::QuickBattleTeamLeader::Swampert);
-  m_playerTeamIndexBtnGroup->addButton(rbtnRaikou,
-                                       ColosseumRNGSystem::QuickBattleTeamLeader::Raikou);
-  m_playerTeamIndexBtnGroup->addButton(rbtnMeganium,
-                                       ColosseumRNGSystem::QuickBattleTeamLeader::Meganium);
-  m_playerTeamIndexBtnGroup->addButton(rbtnSuicune,
-                                       ColosseumRNGSystem::QuickBattleTeamLeader::Suicune);
-  m_playerTeamIndexBtnGroup->addButton(rbtnMetagross,
-                                       ColosseumRNGSystem::QuickBattleTeamLeader::Metagross);
-  m_playerTeamIndexBtnGroup->addButton(rbtnHeracross,
-                                       ColosseumRNGSystem::QuickBattleTeamLeader::Heracross);
+  m_playerTeamIndexBtnGroup->addButton(rbtnSwampert, ColosseumRNGSystem::QuickBattleTeamLeader::Swampert);
+  m_playerTeamIndexBtnGroup->addButton(rbtnRaikou, ColosseumRNGSystem::QuickBattleTeamLeader::Raikou);
+  m_playerTeamIndexBtnGroup->addButton(rbtnMeganium, ColosseumRNGSystem::QuickBattleTeamLeader::Meganium);
+  m_playerTeamIndexBtnGroup->addButton(rbtnSuicune, ColosseumRNGSystem::QuickBattleTeamLeader::Suicune);
+  m_playerTeamIndexBtnGroup->addButton(rbtnMetagross, ColosseumRNGSystem::QuickBattleTeamLeader::Metagross);
+  m_playerTeamIndexBtnGroup->addButton(rbtnHeracross, ColosseumRNGSystem::QuickBattleTeamLeader::Heracross);
 
   m_playerTeamIndexBtnGroup->button(0)->setChecked(true);
 
   for (auto button : m_playerTeamIndexBtnGroup->buttons())
   {
-    button->setMinimumWidth(125);
+    button->setMinimumWidth(175);
+    button->setIconSize(QSize(50, 50));
+    button->setStyleSheet(RadioButtonStyleWithIcons);
   }
 
   QHBoxLayout* rbtnTeamLayout1 = new QHBoxLayout;
@@ -180,9 +223,34 @@ SeedFinderPassColosseum::SeedFinderPassColosseum(QWidget* parent, const int nbrF
   setFixedHeight(height() + 100);
 }
 
+QPixmap SeedFinderPassColosseum::getTeamSelectIcon(ColosseumRNGSystem::QuickBattleTeamLeader id)
+{
+  switch (id)
+  {
+  case ColosseumRNGSystem::QuickBattleTeamLeader::Blaziken:
+    return QPixmap("Resources/MDP257.png");
+  case ColosseumRNGSystem::QuickBattleTeamLeader::Entei:
+    return QPixmap("Resources/MDP244.png");
+  case ColosseumRNGSystem::QuickBattleTeamLeader::Raikou:
+    return QPixmap("Resources/MDP243.png");
+  case ColosseumRNGSystem::QuickBattleTeamLeader::Suicune:
+    return QPixmap("Resources/MDP245.png");
+  case ColosseumRNGSystem::QuickBattleTeamLeader::Meganium:
+    return QPixmap("Resources/MDP154.png");
+  case ColosseumRNGSystem::QuickBattleTeamLeader::Heracross:
+    return QPixmap("Resources/MDP214.png");
+  case ColosseumRNGSystem::QuickBattleTeamLeader::Metagross:
+    return QPixmap("Resources/MDP376.png");
+  case ColosseumRNGSystem::QuickBattleTeamLeader::Swampert:
+    return QPixmap("Resources/MDP260.png");
+  }
+  return QPixmap();
+}
+
 std::vector<int> SeedFinderPassColosseum::obtainCriteria()
 {
   std::vector<int> criteria;
+  criteria.reserve(2);
   criteria.push_back(m_playerTeamIndexBtnGroup->checkedId());
   criteria.push_back(m_playerNameIndexBtnGroup->checkedId());
   return criteria;
@@ -194,27 +262,29 @@ SeedFinderPassXD::SeedFinderPassXD(QWidget* parent, const int nbrFoundSeeds)
   m_playerTeamIndexBtnGroup = new QButtonGroup(this);
 
   QRadioButton* rbtnMewtwo = new QRadioButton("Mewtwo", this);
+  rbtnMewtwo->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Mewtwo));
   QRadioButton* rbtnMew = new QRadioButton("Mew", this);
+  rbtnMew->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Mew));
   QRadioButton* rbtnDeoxys = new QRadioButton("Deoxys", this);
+  rbtnDeoxys->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Deoxys));
   QRadioButton* rbtnRayquaza = new QRadioButton("Rayquaza", this);
+  rbtnRayquaza->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Rayquaza));
   QRadioButton* rbtnJirachi = new QRadioButton("Jirachi", this);
+  rbtnJirachi->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Jirachi));
 
-  m_playerTeamIndexBtnGroup->addButton(rbtnMewtwo,
-                                       GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Mewtwo);
-  m_playerTeamIndexBtnGroup->addButton(rbtnMew,
-                                       GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Mew);
-  m_playerTeamIndexBtnGroup->addButton(rbtnDeoxys,
-                                       GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Deoxys);
-  m_playerTeamIndexBtnGroup->addButton(rbtnRayquaza,
-                                       GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Rayquaza);
-  m_playerTeamIndexBtnGroup->addButton(rbtnJirachi,
-                                       GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Jirachi);
+  m_playerTeamIndexBtnGroup->addButton(rbtnMewtwo, GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Mewtwo);
+  m_playerTeamIndexBtnGroup->addButton(rbtnMew, GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Mew);
+  m_playerTeamIndexBtnGroup->addButton(rbtnDeoxys, GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Deoxys);
+  m_playerTeamIndexBtnGroup->addButton(rbtnRayquaza, GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Rayquaza);
+  m_playerTeamIndexBtnGroup->addButton(rbtnJirachi, GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Jirachi);
 
   m_playerTeamIndexBtnGroup->button(0)->setChecked(true);
 
   for (auto button : m_playerTeamIndexBtnGroup->buttons())
   {
-    button->setMinimumWidth(125);
+    button->setMinimumWidth(175);
+    button->setIconSize(QSize(50, 50));
+    button->setStyleSheet(RadioButtonStyleWithIcons);
   }
 
   QLabel* lblPlayerTeam = new QLabel("Choose the leader of your generated team", this);
@@ -231,27 +301,29 @@ SeedFinderPassXD::SeedFinderPassXD(QWidget* parent, const int nbrFoundSeeds)
   m_enemyTeamIndexBtnGroup = new QButtonGroup(this);
 
   QRadioButton* rbtnArticuno = new QRadioButton("Articuno", this);
+  rbtnArticuno->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Articuno));
   QRadioButton* rbtnZapdos = new QRadioButton("Zapdos", this);
+  rbtnZapdos->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Zapdos));
   QRadioButton* rbtnMoltres = new QRadioButton("Moltres", this);
+  rbtnMoltres->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Moltres));
   QRadioButton* rbtnKangaskhan = new QRadioButton("Kangaskhan", this);
+  rbtnKangaskhan->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Kangaskhan));
   QRadioButton* rbtnLatias = new QRadioButton("Latias", this);
+  rbtnLatias->setIcon(getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Latias));
 
-  m_enemyTeamIndexBtnGroup->addButton(rbtnArticuno,
-                                      GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Articuno);
-  m_enemyTeamIndexBtnGroup->addButton(rbtnZapdos,
-                                      GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Zapdos);
-  m_enemyTeamIndexBtnGroup->addButton(rbtnMoltres,
-                                      GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Moltres);
-  m_enemyTeamIndexBtnGroup->addButton(rbtnKangaskhan,
-                                      GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Kangaskhan);
-  m_enemyTeamIndexBtnGroup->addButton(rbtnLatias,
-                                      GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Latias);
+  m_enemyTeamIndexBtnGroup->addButton(rbtnArticuno, GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Articuno);
+  m_enemyTeamIndexBtnGroup->addButton(rbtnZapdos, GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Zapdos);
+  m_enemyTeamIndexBtnGroup->addButton(rbtnMoltres, GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Moltres);
+  m_enemyTeamIndexBtnGroup->addButton(rbtnKangaskhan, GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Kangaskhan);
+  m_enemyTeamIndexBtnGroup->addButton(rbtnLatias, GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Latias);
 
   m_enemyTeamIndexBtnGroup->button(0)->setChecked(true);
 
   for (auto button : m_enemyTeamIndexBtnGroup->buttons())
   {
-    button->setMinimumWidth(150);
+    button->setMinimumWidth(175);
+    button->setIconSize(QSize(50, 50));
+    button->setStyleSheet(RadioButtonStyleWithIcons);
   }
 
   QLabel* lblEnemyTeam = new QLabel("Choose the leader of your opponent's generated team", this);
@@ -369,9 +441,46 @@ SeedFinderPassXD::SeedFinderPassXD(QWidget* parent, const int nbrFoundSeeds)
   setFixedHeight(height() + 100);
 }
 
+QPixmap SeedFinderPassXD::getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer id)
+{
+  switch (id)
+  {
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Mewtwo:
+    return QPixmap("Resources/MDP150.png");
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Mew:
+    return QPixmap("Resources/MDP151.png");
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Deoxys:
+    return QPixmap("Resources/MDP386.png");
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Rayquaza:
+    return QPixmap("Resources/MDP384.png");
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderPlayer::Jirachi:
+    return QPixmap("Resources/MDP385.png");
+  }
+  return QPixmap();
+}
+
+QPixmap SeedFinderPassXD::getTeamSelectIcon(GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy id)
+{
+  switch (id)
+  {
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Articuno:
+    return QPixmap("Resources/MDP144.png");
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Zapdos:
+    return QPixmap("Resources/MDP145.png");
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Moltres:
+    return QPixmap("Resources/MDP146.png");
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Kangaskhan:
+    return QPixmap("Resources/MDP115.png");
+  case GaleDarknessRNGSystem::BattleNowTeamLeaderEnemy::Latias:
+    return QPixmap("Resources/MDP380.png");
+  }
+  return QPixmap();
+}
+
 std::vector<int> SeedFinderPassXD::obtainCriteria()
 {
   std::vector<int> criteria;
+  criteria.reserve(6);
   criteria.push_back(m_playerTeamIndexBtnGroup->checkedId());
   criteria.push_back(m_enemyTeamIndexBtnGroup->checkedId());
   criteria.push_back(m_spnTopLeftPkmnHP->value());

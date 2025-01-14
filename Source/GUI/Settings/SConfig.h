@@ -20,11 +20,11 @@ public:
   bool getRestorePreviousWindowGeometry() const;
   QByteArray getPreviousWindowGeometry() const;
   int getMinHpIv(const GUICommon::starter starter) const;
-  int getMinAtkIv(const GUICommon::starter starter) const;
-  int getMinDefIv(const GUICommon::starter starter) const;
-  int getMinSpAtkIv(const GUICommon::starter starter) const;
-  int getMinSpDefIv(const GUICommon::starter starter) const;
-  int getMinSpeedIv(const GUICommon::starter starter) const;
+  int getMinAtkIv(const GUICommon::starter starter, int idx) const;
+  int getMinDefIv(const GUICommon::starter starter, int idx) const;
+  int getMinSpAtkIv(const GUICommon::starter starter, int idx) const;
+  int getMinSpDefIv(const GUICommon::starter starter, int idx) const;
+  int getMinSpeedIv(const GUICommon::starter starter, int idx) const;
   int getMinPowerHiddenPower(const GUICommon::starter starter) const;
   bool getEnableNatureFilter(const GUICommon::starter starter) const;
   QVector<bool> getNatureFilters(const GUICommon::starter starter) const;
@@ -43,11 +43,11 @@ public:
   void setRestorePreviousWindowGeometry(const bool restoreWindowGeometry);
   void setPreviousWindowGeometry(const QByteArray windowGeometry);
   void setMinHpIv(const GUICommon::starter starter, const int minHpIv);
-  void setMinAtkIv(const GUICommon::starter starter, const int minAtkIv);
-  void setMinDefIv(const GUICommon::starter starter, const int minDefIv);
-  void setMinSpAtkIv(const GUICommon::starter starter, const int minSpAtkIv);
-  void setMinSpDefIv(const GUICommon::starter starter, const int minSpDefIv);
-  void setMinSpeedIv(const GUICommon::starter starter, const int minSpeedIv);
+  void setMinAtkIv(const GUICommon::starter starter, const int minAtkIv, int idx);
+  void setMinDefIv(const GUICommon::starter starter, const int minDefIv, int idx);
+  void setMinSpAtkIv(const GUICommon::starter starter, const int minSpAtkIv, int idx);
+  void setMinSpDefIv(const GUICommon::starter starter, const int minSpDefIv, int idx);
+  void setMinSpeedIv(const GUICommon::starter starter, const int minSpeedIv, int idx);
   void setMinPowerHiddenPower(const GUICommon::starter starter, const int minPowerHiddenPower);
   void setEnableNatureFilter(const GUICommon::starter starter, const bool enableNatureFilter);
   void setNatureFilters(const GUICommon::starter starter, const QVector<bool> natureFilters);
@@ -59,6 +59,15 @@ public:
   void setEeveeShininess(const GUICommon::shininess shininess) const;
   void setEeveeGender(const GUICommon::gender gender) const;
   void setXDPalVersionEnabled(const bool xdPalVersionEnabled) const;
+  void setXDTeddyStartingFrame(const int frame);
+  void setXDTeddySearchFrames(const int frameToSearch);
+  void setXDTeddyNewGameStartingFrame(const int frame);
+  void setXDTeddyNewGameSearchFrames(const int framesToSearch);
+
+  int getXDTeddyStartingFrame() const;
+  int getXDTeddySearchFrames() const;
+  int getXDTeddyNewGameStartingFrame() const;
+  int getXDTeddyNewGameSearchFrames() const;
 
 private:
   SConfig();

@@ -8,6 +8,9 @@
 #include <string>
 #include <vector>
 
+#include "Settings/DlgSettings.h"
+#include "Settings/SConfig.h"
+
 // This class manages all the backend and the implementation details of the RNG of a GameCube
 // Pokemon game, it consists of a seed finder with precalculation to improve performances and a stat
 // predictor based on the frame of confirming a name on the naming screen
@@ -77,19 +80,21 @@ public:
                                   std::function<bool()> shouldCancelNow);
   virtual int firstTwoCriteriaToIndex(const std::vector<int> criteria) = 0;
   // Seed finding algorithm, this does only one pass with parellelism
-  void seedFinderPass(unsigned int threadCount, const std::vector<int> criteria,
+  void seedFinderPass(unsigned int threadCount, const std::vector<int>& criteria,
                       std::vector<u32>& seeds, std::function<void(long)> progressUpdate,
                       std::function<bool()> shouldCancelNow);
   virtual std::vector<StartersPrediction> predictStartersForNbrSeconds(u32 seed,
                                                                        const int nbrSeconds);
   // Does one battle team generation RNG calls, returns whether or not the criteria sent matches the
   // outcome got
-  virtual bool generateBattleTeam(u32& seed, const std::vector<int> criteria) = 0;
+  virtual bool generateBattleTeam(u32& seed, const std::vector<int>& criteria) = 0;
   // The last criterias obtained comes from a call to generateBattleTeam
   virtual std::string getLastObtainedCriteriasString() = 0;
   // Internally generates all the secondary Pokémons in the searh range
   virtual void generateAllSecondariesInSearchRange(const u32 postStarterSeed,
                                                    const int secondaryIndex) = 0;
+  virtual void customGenerateAllSecondariesInSearchRange(const u32 postStarterSeed,
+                                                         const int secondaryIndex) = 0;
   // Obtain the possible stats range of the given secondary, order: HP, Atk, Def, SpA, SpD, Spe
   virtual std::array<StatsRange, 6> getSecondaryStatsRange(const int secondaryIndex) = 0;
   std::vector<SecondaryCandidate> getFilteredSecondaryCandidates(const int hp, const int atk,
@@ -113,7 +118,8 @@ protected:
   void generateAllSecondariesInSearchRange(const u32 postStarterSeed, const Stats baseStats,
                                            const int level, const u8 genderRatio,
                                            const int rngAdvanceSearchStart,
-                                           const int searchSeedsAmount);
+                                           const int searchSeedsAmount,
+                                           const int advancedSearchStart);
 
   // The LCG used in both Pokemon games
   u32 inline LCG(u32& seed, u16* counter = nullptr)

@@ -189,7 +189,7 @@ u32 ColosseumRNGSystem::rollRNGToBattleMenu(u32 seed, u16* counter)
   return rollRNGEnteringBattleMenu(seed, counter);
 }
 
-bool ColosseumRNGSystem::generateBattleTeam(u32& seed, const std::vector<int> criteria)
+bool ColosseumRNGSystem::generateBattleTeam(u32& seed, const std::vector<int>& criteria)
 {
   int enemyTeamIndex = (LCG(seed) >> 16) & 7;
   int playerTeamIndex = -1;
@@ -474,9 +474,18 @@ void ColosseumRNGSystem::generateAllSecondariesInSearchRange(const u32 postStart
 
   BaseRNGSystem::generateAllSecondariesInSearchRange(
       postStarterSeed, secondaryBaseStats[secondaryIndex], secondaryLevel, secondaryGenderRatio,
-      secondaryRngAdvanceSearchStart, secondarySearchSeedsAmount);
+      secondaryRngAdvanceSearchStart, secondarySearchSeedsAmount, secondaryRngAdvanceSearchStart);
 }
+void ColosseumRNGSystem::customGenerateAllSecondariesInSearchRange(const u32 postStarterSeed,
+                                                             const int secondaryIndex)
+{
+  if (!(secondaryIndex < POKEMON_COUNT || secondaryIndex >= quilava))
+    return;
 
+  BaseRNGSystem::generateAllSecondariesInSearchRange(
+      postStarterSeed, secondaryBaseStats[secondaryIndex], secondaryLevel, secondaryGenderRatio,
+      secondaryRngAdvanceSearchStart, secondarySearchSeedsAmount, secondaryRngAdvanceSearchStart);
+}
 std::array<BaseRNGSystem::StatsRange, 6>
 ColosseumRNGSystem::getSecondaryStatsRange(const int secondaryIndex)
 {

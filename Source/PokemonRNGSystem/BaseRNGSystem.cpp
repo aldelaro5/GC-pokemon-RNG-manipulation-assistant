@@ -84,7 +84,7 @@ void BaseRNGSystem::generatePrecalculationFile(unsigned int threadCount,
   }
 }
 
-void BaseRNGSystem::seedFinderPass(unsigned int threadCount, const std::vector<int> criteria,
+void BaseRNGSystem::seedFinderPass(unsigned int threadCount, const std::vector<int>& criteria,
                                    std::vector<u32>& seeds,
                                    std::function<void(long)> progressUpdate,
                                    std::function<bool()> shouldCancelNow)
@@ -242,7 +242,7 @@ BaseRNGSystem::SecondaryCandidate BaseRNGSystem::generateSecondary(u32 seed, con
       break;
     }
   }
-
+  secondary.frameNumber = frameNumber;
   return secondary;
 }
 
@@ -250,7 +250,8 @@ void BaseRNGSystem::generateAllSecondariesInSearchRange(const u32 postStarterSee
                                                         const Stats baseStats, const int level,
                                                         const u8 genderRatio,
                                                         const int rngAdvanceSearchStart,
-                                                        const int searchSeedsAmount)
+                                                        const int searchSeedsAmount,
+                                                        const int advancedSearchStart)
 {
   u32 seed = postStarterSeed;
   seed = LCGn(seed, rngAdvanceSearchStart);
@@ -259,12 +260,12 @@ void BaseRNGSystem::generateAllSecondariesInSearchRange(const u32 postStarterSee
   for (int i = 0; i < searchSeedsAmount; i++)
   {
     m_secondaryCandidates.push_back(
-        generateSecondary(seed, baseStats, level, genderRatio, startingFrameNumber + i));
+        generateSecondary(seed, baseStats, level, genderRatio, i + advancedSearchStart - 1));
     LCG(seed);
   }
 }
 
-std::vector<BaseRNGSystem::SecondaryCandidate>
+    std::vector<BaseRNGSystem::SecondaryCandidate>
 BaseRNGSystem::getFilteredSecondaryCandidates(const int hp, const int atk, const int def,
                                               const int spAtk, const int spDef, const int speed,
                                               const int genderIndex)

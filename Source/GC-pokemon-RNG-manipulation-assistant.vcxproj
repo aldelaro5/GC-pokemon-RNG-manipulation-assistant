@@ -14,18 +14,18 @@
     <VCProjectVersion>15.0</VCProjectVersion>
     <ProjectGuid>{4A164DAD-962B-4DB1-8430-B72C0AFFAC3F}</ProjectGuid>
     <Keyword>MakeFileProj</Keyword>
-    <WindowsTargetPlatformVersion>10.0.16299.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v141</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v141</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -138,6 +138,26 @@
   <ItemGroup>
     <None Include="qt.conf" />
     <None Include="Qt.props" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Resources\MDP115.png" />
+    <Image Include="Resources\MDP144.png" />
+    <Image Include="Resources\MDP145.png" />
+    <Image Include="Resources\MDP146.png" />
+    <Image Include="Resources\MDP150.png" />
+    <Image Include="Resources\MDP151.png" />
+    <Image Include="Resources\MDP154.png" />
+    <Image Include="Resources\MDP214.png" />
+    <Image Include="Resources\MDP243.png" />
+    <Image Include="Resources\MDP244.png" />
+    <Image Include="Resources\MDP245.png" />
+    <Image Include="Resources\MDP257.png" />
+    <Image Include="Resources\MDP260.png" />
+    <Image Include="Resources\MDP376.png" />
+    <Image Include="Resources\MDP380.png" />
+    <Image Include="Resources\MDP384.png" />
+    <Image Include="Resources\MDP385.png" />
+    <Image Include="Resources\MDP386.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

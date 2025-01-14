@@ -227,7 +227,7 @@ u32 GaleDarknessRNGSystem::rollRNGToBattleMenu(u32 seed, u16* counter)
   return seed;
 }
 
-bool GaleDarknessRNGSystem::generateBattleTeam(u32& seed, const std::vector<int> criteria)
+bool GaleDarknessRNGSystem::generateBattleTeam(u32& seed, const std::vector<int>& criteria)
 {
   // Player trainer name generation
   LCG(seed);
@@ -545,9 +545,21 @@ void GaleDarknessRNGSystem::generateAllSecondariesInSearchRange(const u32 postSt
 
   BaseRNGSystem::generateAllSecondariesInSearchRange(
       postStarterSeed, teddiursaBaseStats, teddiursaLevel, teddiursaGenderRatio,
-      secondaryRngAdvanceSearchStart, secondarySearchSeedsAmount);
+      SConfig::getInstance().getXDTeddyStartingFrame(),
+      SConfig::getInstance().getXDTeddySearchFrames(),
+      SConfig::getInstance().getXDTeddyStartingFrame());
 }
+void GaleDarknessRNGSystem::customGenerateAllSecondariesInSearchRange(const u32 postStarterSeed,
+                                                                const int secondaryIndex)
+{
+  if (secondaryIndex != teddiursaSecondaryIndex)
+    return;
 
+  BaseRNGSystem::generateAllSecondariesInSearchRange(postStarterSeed, teddiursaBaseStats, teddiursaLevel, teddiursaGenderRatio,
+      SConfig::getInstance().getXDTeddyNewGameStartingFrame(),
+      SConfig::getInstance().getXDTeddyNewGameSearchFrames(),
+      SConfig::getInstance().getXDTeddyNewGameStartingFrame());
+}
 std::array<BaseRNGSystem::StatsRange, 6>
 GaleDarknessRNGSystem::getSecondaryStatsRange(const int secondaryIndex)
 {

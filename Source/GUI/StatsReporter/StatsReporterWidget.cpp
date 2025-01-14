@@ -26,11 +26,17 @@ StatsReporterWidget::StatsReporterWidget(QWidget* parent) : QWidget(parent)
   QLabel* lblStats = new QLabel("Stats (fill these to get the possibilities)");
 
   m_cmbHpStat = new QComboBox();
+  m_cmbHpStat->setMaxVisibleItems(30);
   m_cmbAtkStat = new QComboBox();
+  m_cmbAtkStat->setMaxVisibleItems(30);
   m_cmbDefStat = new QComboBox();
+  m_cmbDefStat->setMaxVisibleItems(30);
   m_cmbSpAtkStat = new QComboBox();
+  m_cmbSpAtkStat->setMaxVisibleItems(30);
   m_cmbSpDefStat = new QComboBox();
+  m_cmbSpDefStat->setMaxVisibleItems(30);
   m_cmbSpeedStat = new QComboBox();
+  m_cmbSpeedStat->setMaxVisibleItems(30);
 
   PokemonPropertiesFrame* starterDummyFrame1 = new PokemonPropertiesFrame("", QPixmap());
   PokemonPropertiesFrame* starterDummyFrame2 = new PokemonPropertiesFrame("", QPixmap());
@@ -49,7 +55,7 @@ StatsReporterWidget::StatsReporterWidget(QWidget* parent) : QWidget(parent)
   m_tblSecondaryPossibilities->setColumnCount(m_possibilitiesHeaderLabels.size());
   m_tblSecondaryPossibilities->setRowCount(0);
   m_tblSecondaryPossibilities->setHorizontalHeaderLabels(m_possibilitiesHeaderLabels);
-  m_tblSecondaryPossibilities->setMinimumHeight(200);
+  m_tblSecondaryPossibilities->setMinimumHeight(100);
   m_tblSecondaryPossibilities->resizeColumnsToContents();
   connect(m_tblSecondaryPossibilities, &QTableWidget::itemSelectionChanged, this,
           &StatsReporterWidget::selectedPossibilityChanged);
@@ -77,7 +83,7 @@ StatsReporterWidget::StatsReporterWidget(QWidget* parent) : QWidget(parent)
   QVBoxLayout* mainLayout = new QVBoxLayout;
   mainLayout->addWidget(lblTitle);
   mainLayout->addLayout(secondaryPokemonLayout);
-  mainLayout->addSpacing(20);
+ // mainLayout->addSpacing(20);
   mainLayout->addWidget(lblStats);
   mainLayout->addLayout(statsLayout);
   mainLayout->addWidget(m_tblSecondaryPossibilities);
@@ -105,6 +111,7 @@ StatsReporterWidget::StatsReporterWidget(QWidget* parent) : QWidget(parent)
           &StatsReporterWidget::onStatsGenderChanged);
 
   setFixedWidth(400);
+  setFixedHeight(614);
 }
 
 void StatsReporterWidget::gameChanged(const GUICommon::gameSelection game)
@@ -177,11 +184,24 @@ void StatsReporterWidget::onSecondaryChanged(const int newIndex)
   m_secondaryFrame->setPokemonIcon(pixmapForPokemon(m_cmbSecondaryPokemon->currentText()));
 
   updateStatsSelection();
-
-  SPokemonRNG::getCurrentSystem()->generateAllSecondariesInSearchRange(
-      m_startingSeed, m_cmbSecondaryPokemon->currentIndex());
+  if (!customSeed)
+  {
+    SPokemonRNG::getCurrentSystem()->generateAllSecondariesInSearchRange(
+        m_startingSeed, m_cmbSecondaryPokemon->currentIndex());
+  }
+  else
+  {
+    SPokemonRNG::getCurrentSystem()->customGenerateAllSecondariesInSearchRange(
+        m_startingSeed, m_cmbSecondaryPokemon->currentIndex());
+  }
+  
 }
-
+void StatsReporterWidget::setCustomStartingSeed(u32 newSeed)
+{
+  m_startingSeed = newSeed;
+  customSeed = true;
+  onSecondaryChanged(0);
+}
 void StatsReporterWidget::updateStatsSelection()
 {
   std::array<BaseRNGSystem::StatsRange, 6> statsRange =
@@ -264,7 +284,7 @@ void StatsReporterWidget::onStatsGenderChanged()
       QTableWidgetItem* frameItem = new QTableWidgetItem(
           QString("%1").arg(m_filteredCandidates[i].frameNumber, 6, 10, QChar('0')).toUpper());
       QTableWidgetItem* seedItem = new QTableWidgetItem(
-          QString("%1").arg(m_filteredCandidates[i].startingSeed, 8, 16, QChar('0')).toUpper());
+          QString("%1").arg(m_filteredCandidates[i].frameNumber, 6, 10, QChar('0')).toUpper());
       QTableWidgetItem* natureItem = new QTableWidgetItem(
           GUICommon::naturesStr[m_filteredCandidates[i].properties.natureIndex]);
       QTableWidgetItem* hpItem =
@@ -368,4 +388,5 @@ void StatsReporterWidget::reset()
     frame->reset();
 
   m_secondaryFrame->reset();
+  customSeed = false;
 }

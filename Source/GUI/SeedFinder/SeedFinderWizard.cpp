@@ -24,7 +24,7 @@ SeedFinderWizard::SeedFinderWizard(QWidget* parent, const GUICommon::gameSelecti
   setPage(pageID::Start, new StartPage(this, game));
   setPage(pageID::Instructions, new InstructionsPage(this, game));
   setPage(pageID::SeedFinderPass, getSeedFinderPassPageForGame());
-  setStartId(pageID::Start);
+  setStartId(pageID::SeedFinderPass);
 
   setOptions(QWizard::HaveCustomButton1);
   setButtonText(QWizard::CustomButton1, "&Next Pass >");
@@ -46,9 +46,9 @@ SeedFinderWizard::SeedFinderWizard(QWidget* parent, const GUICommon::gameSelecti
   setWizardStyle(QWizard::ModernStyle);
 
   QList<QWizard::WizardButton> btnlayout;
-  btnlayout << QWizard::Stretch << QWizard::CancelButton << QWizard::NextButton;
+  btnlayout << QWizard::Stretch << QWizard::CancelButton << QWizard::CustomButton1;
   setButtonLayout(btnlayout);
-  setFixedWidth(650);
+
 }
 
 SeedFinderWizard::~SeedFinderWizard()
@@ -323,6 +323,7 @@ EndPage::EndPage(QWidget* parent, const bool sucess, const GUICommon::gameSelect
             QString("\n\nClick \"Finish\" to see your prediction in "
                     "the previous window."),
         this);
+    m_lblResult->setTextInteractionFlags(Qt::TextSelectableByMouse);
   }
   else
   {
