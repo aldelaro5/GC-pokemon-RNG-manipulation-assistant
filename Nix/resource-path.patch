@@ -1,0 +1,12 @@
+--- a/Source/CMakeLists.txt
++++ b/Source/CMakeLists.txt
+@@ -78,9 +78,6 @@
+   add_custom_command(TARGET GC-pokemon-RNG-manip-assistant POST_BUILD COMMAND macdeployqt
+                      GC-pokemon-RNG-manip-assistant.app)
+ endif()
+-
+-add_custom_command(TARGET GC-pokemon-RNG-manip-assistant POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory
+-                   ${CMAKE_CURRENT_BINARY_DIR}/../Resources ${CMAKE_CURRENT_BINARY_DIR}/Resources)
+
+ if(WIN32)
+   if($<CONFIG:Debug>)
